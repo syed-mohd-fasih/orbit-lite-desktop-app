@@ -22,4 +22,10 @@ tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# `bundled` compiles SQLite from source and statically links it, so we don't
+# depend on a system libsqlite3 and every user gets the same version.
+rusqlite = { version = "0.32", features = ["bundled"] }
+# Cross-platform home directory resolution (~/.orbit-lite/orbit.sqlite).
+dirs = "5"
+thiserror = "1"
 
