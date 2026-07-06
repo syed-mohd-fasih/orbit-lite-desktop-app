@@ -24,8 +24,25 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # `bundled` compiles SQLite from source and statically links it, so we don't
 # depend on a system libsqlite3 and every user gets the same version.
-rusqlite = { version = "0.32", features = ["bundled"] }
+# `backup` enables SQLite's online-backup API — how we take a consistent,
+# WAL-folded copy of the live database for LAN sync.
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
 # Cross-platform home directory resolution (~/.orbit-lite/orbit.sqlite).
 dirs = "5"
 thiserror = "1"
+
+# --- LAN sync (WebSocket server) -------------------------------------------
+# Tauri already pulls tokio; we depend on it explicitly for the features we use.
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "sync", "macros"] }
+tokio-tungstenite = "0.21"
+futures-util = "0.3"
+# Discover this machine's LAN IP (192.168.x.x / 10.x.x.x) for the QR payload.
+local-ip-address = "0.6"
+# Generate the pairing QR as an SVG string, rendered by the frontend.
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+# One-time pairing token + integrity hashing for transferred files.
+rand = "0.8"
+sha2 = "0.10"
+# Auto-cleaned temp files for the backup copies we stream.
+tempfile = "3"
 

@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTheme, type Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
+import { SyncToMobile } from "@/components/sync/SyncToMobile";
 
 // Only the Appearance section is fully live (pure client state). Sync,
 // Notifications, Connected Accounts and Data need Tauri store / OAuth / plugins
@@ -39,12 +40,14 @@ export default function Settings() {
           </CardContent>
         </Card>
 
+        <SyncToMobile />
+
         <Card>
           <CardHeader>
-            <CardTitle>Sync &amp; Notifications</CardTitle>
+            <CardTitle>Notifications &amp; Accounts</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Threshold, reminders and connected accounts coming in later steps.
+            Thresholds, reminders and connected accounts coming in later steps.
           </CardContent>
         </Card>
       </div>
