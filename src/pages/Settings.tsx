@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTheme, type Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { SyncToMobile } from "@/components/sync/SyncToMobile";
+import { UpdatesCard } from "@/components/updater/UpdatesCard";
 
 // Only the Appearance section is fully live (pure client state). Sync,
 // Notifications, Connected Accounts and Data need Tauri store / OAuth / plugins
@@ -41,6 +42,8 @@ export default function Settings() {
         </Card>
 
         <SyncToMobile />
+
+        <UpdatesCard />
 
         <Card>
           <CardHeader>

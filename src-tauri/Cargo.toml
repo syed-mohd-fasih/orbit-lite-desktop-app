@@ -20,6 +20,10 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
+# In-app auto-update (checks GitHub releases, verifies signature, installs).
+tauri-plugin-updater = "2"
+# Lets the frontend relaunch the app after an update is installed.
+tauri-plugin-process = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # `bundled` compiles SQLite from source and statically links it, so we don't

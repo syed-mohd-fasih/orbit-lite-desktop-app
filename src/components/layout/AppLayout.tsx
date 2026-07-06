@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
+import { UpdateBanner } from "@/components/updater/UpdateBanner";
 
 // The persistent shell: collapsible sidebar on the left, routed page on the
 // right. Collapse state persists so the app remembers your preference.
@@ -20,11 +21,14 @@ export function AppLayout() {
   return (
     <div className="flex h-screen w-screen overflow-hidden">
       <Sidebar collapsed={collapsed} onToggle={toggle} />
-      <main className="flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-6xl px-8 py-8">
-          <Outlet />
-        </div>
-      </main>
+      <div className="flex flex-1 flex-col overflow-hidden">
+        <UpdateBanner />
+        <main className="flex-1 overflow-y-auto">
+          <div className="mx-auto max-w-6xl px-8 py-8">
+            <Outlet />
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

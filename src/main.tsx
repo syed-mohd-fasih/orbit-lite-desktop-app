@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { ThemeProvider } from "@/lib/theme";
+import { UpdaterProvider } from "@/lib/updater-context";
 import { AppLayout } from "@/components/layout/AppLayout";
 import Dashboard from "@/pages/Dashboard";
 import Marks from "@/pages/Marks";
@@ -72,7 +73,9 @@ const router = createBrowserRouter([
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     <ThemeProvider>
-      <RouterProvider router={router} />
+      <UpdaterProvider>
+        <RouterProvider router={router} />
+      </UpdaterProvider>
     </ThemeProvider>
   </React.StrictMode>,
 );

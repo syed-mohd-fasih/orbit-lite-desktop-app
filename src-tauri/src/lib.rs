@@ -6,8 +6,17 @@ mod sync;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
+    let mut builder = tauri::Builder::default().plugin(tauri_plugin_opener::init());
+
+    // Auto-update is a desktop-only concern (mobile updates via app stores).
+    #[cfg(desktop)]
+    {
+        builder = builder
+            .plugin(tauri_plugin_updater::Builder::new().build())
+            .plugin(tauri_plugin_process::init());
+    }
+
+    builder
         // Shared state for the LAN sync session (server handle + token).
         .manage(sync::SyncState::default())
         .invoke_handler(tauri::generate_handler![
