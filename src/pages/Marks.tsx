@@ -1,15 +1,17 @@
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getMarks } from "@/lib/api";
 import { useAsync } from "@/hooks/useAsync";
 import { groupMarks, healthOf, HEALTH_COLOR, type CourseMarks } from "@/lib/marks";
 import { courseColor } from "@/lib/course-color";
+import { uniqueSemesters } from "@/lib/semester";
 import { AsyncBoundary } from "@/components/common/AsyncBoundary";
+import { FilterTabs } from "@/components/common/FilterTabs";
 import { PageHeader } from "@/components/common/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function Marks() {
   const state = useAsync(async () => groupMarks(await getMarks()));
-  const navigate = useNavigate();
 
   return (
     <>
@@ -18,21 +20,36 @@ export default function Marks() {
         subtitle="Your performance so far, by course."
       />
       <AsyncBoundary state={state} isEmpty={(c) => c.length === 0}>
-        {(courses) => (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {courses.map((c) => (
-              <CourseCard
-                key={c.courseCode}
-                course={c}
-                onClick={() =>
-                  navigate(`/marks/${encodeURIComponent(c.courseCode)}`)
-                }
-              />
-            ))}
-          </div>
-        )}
+        {(courses) => <MarksView courses={courses} />}
       </AsyncBoundary>
     </>
+  );
+}
+
+function MarksView({ courses }: { courses: CourseMarks[] }) {
+  const navigate = useNavigate();
+  const semesters = useMemo(() => uniqueSemesters(courses), [courses]);
+  const [semester, setSemester] = useState(semesters[0] ?? "");
+
+  const shown = courses.filter((c) => (c.semester ?? "") === semester);
+
+  return (
+    <div className="space-y-4">
+      <FilterTabs
+        options={semesters.map((s) => ({ value: s, label: s }))}
+        value={semester}
+        onChange={setSemester}
+      />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {shown.map((c) => (
+          <CourseCard
+            key={c.courseCode}
+            course={c}
+            onClick={() => navigate(`/marks/${encodeURIComponent(c.courseCode)}`)}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 
