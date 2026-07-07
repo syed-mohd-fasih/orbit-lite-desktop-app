@@ -8,25 +8,21 @@ import { Button } from "@/components/ui/button";
 const PORTAL_URL = "https://portal.example.edu"; // TODO: real portal URL
 
 interface EmptyStateProps {
-  message?: string;
-  icon?: React.ReactNode;
-  showPortalButton?: boolean;
+	message?: string;
+	icon?: React.ReactNode;
+	showPortalButton?: boolean;
 }
 
 export function EmptyState({
-  message = "No data yet. Open your university portal and the extension will sync automatically.",
-  icon,
-  showPortalButton = true,
+	message = "No data yet. Open your university portal and the extension will sync automatically.",
+	icon,
+	showPortalButton = true,
 }: EmptyStateProps) {
-  return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border py-16 text-center">
-      <div className="mb-4 text-muted-foreground">
-        {icon ?? <Inbox className="size-10" strokeWidth={1.5} />}
-      </div>
-      <p className="mb-5 max-w-sm text-sm text-muted-foreground">{message}</p>
-      {showPortalButton && (
-        <Button onClick={() => openUrl(PORTAL_URL)}>Open Portal →</Button>
-      )}
-    </div>
-  );
+	return (
+		<div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border py-16 text-center">
+			<div className="mb-4 text-muted-foreground">{icon ?? <Inbox className="size-10" strokeWidth={1.5} />}</div>
+			<p className="mb-5 max-w-sm text-sm text-muted-foreground">{message}</p>
+			{showPortalButton && <Button onClick={() => openUrl(PORTAL_URL)}>Open Portal →</Button>}
+		</div>
+	);
 }

@@ -90,6 +90,5 @@ export const getRegisteredCourses = () => invoke<Course[]>("get_registered_cours
 export const getSyncMeta = () => invoke<SyncMeta[]>("get_sync_meta");
 export const getMarks = () => invoke<Mark[]>("get_marks");
 export const getAttendance = () => invoke<Attendance[]>("get_attendance");
-export const getAttendanceSessions = () =>
-	invoke<AttendanceSession[]>("get_attendance_sessions");
+export const getAttendanceSessions = () => invoke<AttendanceSession[]>("get_attendance_sessions");
 export const getTranscript = () => invoke<TranscriptSemester[]>("get_transcript");

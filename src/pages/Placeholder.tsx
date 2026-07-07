@@ -5,20 +5,20 @@ import { EmptyState } from "@/components/common/EmptyState";
 // Coursework/Announcements/Opportunities = Google APIs). Shows the standard
 // empty state so navigation is complete and the app never has dead links.
 export function Placeholder({
-  title,
-  subtitle,
-  message,
-  showPortalButton = false,
+	title,
+	subtitle,
+	message,
+	showPortalButton = false,
 }: {
-  title: string;
-  subtitle?: string;
-  message: string;
-  showPortalButton?: boolean;
+	title: string;
+	subtitle?: string;
+	message: string;
+	showPortalButton?: boolean;
 }) {
-  return (
-    <>
-      <PageHeader title={title} subtitle={subtitle} />
-      <EmptyState message={message} showPortalButton={showPortalButton} />
-    </>
-  );
+	return (
+		<>
+			<PageHeader title={title} subtitle={subtitle} />
+			<EmptyState message={message} showPortalButton={showPortalButton} />
+		</>
+	);
 }
